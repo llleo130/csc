@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "buildCommand": "echo 'Vercel auto-builds functions'",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeLinker - URL Security Scanner</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">SafeLinker</div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Secure Your Web Journey</h1>
+                <p class="hero-subtitle">Advanced URL security scanning to protect you from phishing, malware, and suspicious websites</p>
+                
+                <div class="scan-box">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="urlInput" 
+                            placeholder="Enter URL to scan (e.g., example.com)"
+                            autocomplete="off"
+                        >
+                        <button id="scanButton" class="scan-button" onclick="scanUrl()">
+                            <span id="buttonText">Start Scan</span>
+                            <span id="loadingSpinner" class="spinner" style="display: none;"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="trust-indicators">
+                    <div class="trust-item">
+                        <span class="trust-number">10K+</span>
+                        <span class="trust-label">URLs Scanned</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-number">99.9%</span>
+                        <span class="trust-label">Accuracy</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-number">24/7</span>
+                        <span class="trust-label">Available</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What is SafeLinker?</h2>
+                <p class="section-description">Your trusted companion for web security</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>SafeLinker is a powerful security tool designed to analyze and evaluate the safety of URLs and websites before you visit them. We perform comprehensive security checks including SSL certificate validation, domain age analysis, redirect tracking, and threat detection.</p>
+                    <p>In an era where cyber threats are increasingly sophisticated, protecting yourself from malicious websites has never been more important. SafeLinker provides instant, reliable security assessments to keep you safe online.</p>
+                </div>
+                <div class="about-image">
+                    <div class="placeholder-box"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose SafeLinker?</h2>
+                <p class="section-description">Comprehensive protection you can trust</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>SSL Certificate Check</h3>
+                    <p>Verify the authenticity and validity of SSL certificates, ensuring your data is encrypted and secure.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Domain Analysis</h3>
+                    <p>Check domain age and registration details to identify newly created or suspicious domains.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Redirect Tracking</h3>
+                    <p>Detect and analyze redirect chains that could lead to malicious destinations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Performance Metrics</h3>
+                    <p>Measure response time and page size to identify potential issues or anomalies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Threat Detection</h3>
+                    <p>Scan for suspicious scripts and patterns that may indicate malicious content.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Risk Assessment</h3>
+                    <p>Get a comprehensive risk rating based on multiple security factors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="results-section hidden">
+        <div class="container">
+            <div class="results-header">
+                <h2>Scan Results</h2>
+                <p class="results-subtitle">Security analysis for <span id="resultDomain">-</span></p>
+            </div>
+
+            <div class="rating-card">
+                <div class="rating-content">
+                    <span class="rating-label">Overall Risk Level</span>
+                    <div class="rating-badge" id="ratingBadge">-</div>
+                </div>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">🔐</div>
+                    <h3>Security</h3>
+                    <div class="result-details">
+                        <div class="detail-row">
+                            <span class="detail-label">SSL Status:</span>
+                            <span class="detail-value" id="sslStatus">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Expires:</span>
+                            <span class="detail-value" id="sslExpires">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">🌐</div>
+                    <h3>Domain</h3>
+                    <div class="result-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Domain:</span>
+                            <span class="detail-value" id="domainValue">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Age:</span>
+                            <span class="detail-value" id="domainAge">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status:</span>
+                            <span class="detail-value" id="statusCode">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">⚡</div>
+                    <h3>Performance</h3>
+                    <div class="result-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Response Time:</span>
+                            <span class="detail-value" id="responseTime">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Page Size:</span>
+                            <span class="detail-value" id="pageSize">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="full-width-card">
+                <h3>🔄 Redirects</h3>
+                <div id="redirectsList" class="info-list">-</div>
+            </div>
+
+            <div class="full-width-card">
+                <h3>⚠️ Security Risks</h3>
+                <div id="risksList" class="info-list">-</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="errorMessage" class="error-toast hidden"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 SafeLinker. All rights reserved. Stay safe online.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

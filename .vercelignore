@@ -1,0 +1,11 @@
+backend/
+backend/**
+backend/**/*
+*.md
+node_modules/
+.git/
+.env
+dist/
+frontend/
+frontend/**
+frontend/**/*
